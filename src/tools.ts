@@ -210,9 +210,10 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
   server.registerTool(
     'lookup_domain',
     {
-      title: 'Domain lookup (DNS, IP, dates, registrar)',
+      title: 'Domain lookup (DNS, IP, network, dates, registrar)',
       description:
-        'Nameservers, hostname, server IP and country, registration and expiration dates and the registrar of one domain, ' +
+        'Nameservers and their DNS provider, hostname, server IP with its country and network (AS), the number of domains on ' +
+        'the same IP, registration and expiration dates and the registrar of one domain, ' +
         'from the NetAPI dataset. Needs a NetAPI account; a free account is enough (50 lookups a day), a plan raises the limit.',
       inputSchema: { domain: z.string().min(3).max(200).describe('Domain name, e.g. "example.com"') },
       annotations: READ_ONLY

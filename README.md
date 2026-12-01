@@ -31,7 +31,7 @@ With a NetAPI account (lookups: 50 a day on a free account, the download links n
 
 | Tool | What it answers |
 |------|-----------------|
-| `lookup_domain` | Nameservers, IP, country, registration / expiration dates, registrar of a domain. |
+| `lookup_domain` | Nameservers and DNS provider, IP with its country and network, domains on the same IP, registration / expiration dates, registrar of a domain. |
 | `lookup_ip` | Domains hosted on an IPv4 address (reverse IP) with registrar, dates, Top 1M rank and compromised status; 25 per call by default, up to 100 (a free account sees the first 100 domains of an address, a plan the first 1,000). Most popular first when the address hosts up to 1,000 domains. |
 | `get_download_url` | A 24-hour link to a domain list or dataset file: the domains of a zone (active / new / deleted, one zone or all zones), of a DNS provider or of a registrar. Zone lists = domain names (any plan); datasets = one row per domain with nameservers, IP, country, emails, phones, and every file by DNS provider or registrar (Plus or Pro). |
 | `account_info` | Plan and limits of the connected account. |
