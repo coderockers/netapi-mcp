@@ -224,11 +224,19 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
     'lookup_ip',
     {
       title: 'Reverse IP lookup (domains hosted on an IP)',
-      description: 'Up to 3 domains hosted on an IP address, with their hostname and nameservers. Needs a NetAPI account with an active plan.',
-      inputSchema: { ip: z.string().min(7).max(45).describe('IPv4 or IPv6 address') },
+      description:
+        'Domains hosted on an IPv4 address (reverse IP), most popular first when the address hosts up to 1,000 domains: ' +
+        'hostname, nameservers, registrar, registration and expiry dates, Top 1M rank and whether the domain is in the ' +
+        'compromised feed, plus the total, the network (AS number and name), the country and the /24 of the address. ' +
+        'Up to 100 per call (default 25), paged with page over the first 1,000 domains. Needs a NetAPI account with an active plan.',
+      inputSchema: {
+        ip: z.string().min(7).max(45).describe('IPv4 address'),
+        limit: z.number().int().min(1).max(100).optional().describe('Domains to return (default 25, max 100)'),
+        page: z.number().int().min(1).optional().describe('Page of limit domains, from 1')
+      },
       annotations: READ_ONLY
     },
-    async ({ ip }) => call('lookup-ip', { ip })
+    async ({ ip, limit, page }) => call('lookup-ip', { ip, limit: limit ?? 25, page })
   );
 
   server.registerTool(

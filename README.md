@@ -32,7 +32,7 @@ With a [NetAPI plan](https://netapi.com/plans/):
 | Tool | What it answers |
 |------|-----------------|
 | `lookup_domain` | Nameservers, IP, country, registration / expiration dates, registrar of a domain. |
-| `lookup_ip` | Domains hosted on an IP (reverse IP). |
+| `lookup_ip` | Domains hosted on an IPv4 address (reverse IP) with registrar, dates, Top 1M rank and compromised status; 25 per call by default, up to 100. Most popular first when the address hosts up to 1,000 domains. |
 | `get_download_url` | A 24-hour link to a domain list or dataset file: the domains of a zone (active / new / deleted, one zone or all zones), of a DNS provider or of a registrar. Lists = domain names (any plan), datasets = one row per domain with nameservers, IP, country, emails, phones (Plus or Pro). |
 | `account_info` | Plan and limits of the connected account. |
 
@@ -75,7 +75,7 @@ claude mcp add --transport http netapi https://mcp.netapi.com/mcp/public
 
 ## Rate limits
 
-Without an account (`/mcp/public`): 30 requests per minute and 1,000 per day per IP for point lookups, 10 / 200 for list tools, 6 / 100 for `search_new_domains` (100 results per call). A free NetAPI account raises them to 60 / 5,000, 30 / 1,000 and 30 / 500 (500 results per call); paid plans raise them further, unlock `lookup_domain`, `lookup_ip` and `get_download_url`, and Pro has no daily caps. Limits and error messages come from the JSON API: see the [request-limit table](https://netapi.com/help/api/#rate-limits) and the [MCP server page](https://netapi.com/help/mcp/).
+Without an account (`/mcp/public`): 30 requests per minute and 1,000 per day per IP for point lookups, 10 / 200 for list tools, 6 / 100 for `search_new_domains` (100 results per call). A free NetAPI account raises them to 60 / 5,000, 30 / 1,000 and 30 / 500 (500 results per call); paid plans raise them further, unlock `lookup_domain`, `lookup_ip` and `get_download_url`, and Pro has no daily caps. Limits and error messages come from the JSON API: see the [request-limit table](https://netapi.com/help/api-json/#rate-limits) and the [MCP server page](https://netapi.com/help/mcp/).
 
 ## How it works
 
