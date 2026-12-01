@@ -5,7 +5,8 @@
  * Objects or sessions are needed):
  *   /mcp         sign-in required: an OAuth access token from netapi.com (standard MCP flow: 401 ->
  *                /.well-known/oauth-protected-resource -> netapi.com authorization server) or a NetAPI API
- *                token in the Authorization header; a free account is enough, a plan unlocks the paid tools
+ *                token in the Authorization header; a free account is enough (lookups: 50 a day), a plan
+ *                raises the limits and unlocks the download links
  *   /mcp/public  no account: the free tools with anonymous limits
  * Tools call the NetAPI JSON API (https://netapi.com/api-json/); the caller's token is passed through
  * unchanged, the site validates it and applies the rate limits.
@@ -40,12 +41,12 @@ function landingPage(env: Env): Response {
     'NetAPI MCP server',
     '',
     'MCP endpoints (Streamable HTTP):',
-    '  https://mcp.netapi.com/mcp         sign in with your NetAPI account (a free account works; a plan unlocks the paid tools)',
+    '  https://mcp.netapi.com/mcp         sign in with your NetAPI account (a free account works; a plan raises the limits and unlocks downloads)',
     '  https://mcp.netapi.com/mcp/public  no account: free tools only, anonymous limits',
     '',
     'Free tools: check_compromised, search_new_domains, tld_stats, domain_rank, top_websites, top_1m,',
     'registrar_info, dns_provider_info, list_zones.',
-    'With a NetAPI plan: lookup_domain, lookup_ip, get_download_url, account_info.',
+    'With a NetAPI account (free: 50 lookups a day): lookup_domain, lookup_ip, account_info. With a plan: get_download_url.',
     '',
     'Claude Code:   claude mcp add --transport http netapi https://mcp.netapi.com/mcp',
     'claude.ai / ChatGPT / Cursor / others: add a remote MCP server with the URL above and sign in when asked;',

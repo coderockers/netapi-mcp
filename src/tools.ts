@@ -213,7 +213,7 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
       title: 'Domain lookup (DNS, IP, dates, registrar)',
       description:
         'Nameservers, hostname, server IP and country, registration and expiration dates and the registrar of one domain, ' +
-        'from the NetAPI dataset. Needs a NetAPI account with an active plan (any plan).',
+        'from the NetAPI dataset. Needs a NetAPI account; a free account is enough (50 lookups a day), a plan raises the limit.',
       inputSchema: { domain: z.string().min(3).max(200).describe('Domain name, e.g. "example.com"') },
       annotations: READ_ONLY
     },
@@ -228,7 +228,8 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
         'Domains hosted on an IPv4 address (reverse IP), most popular first when the address hosts up to 1,000 domains: ' +
         'hostname, nameservers, registrar, registration and expiry dates, Top 1M rank and whether the domain is in the ' +
         'compromised feed, plus the total, the network (AS number and name), the country and the /24 of the address. ' +
-        'Up to 100 per call (default 25), paged with page over the first 1,000 domains. Needs a NetAPI account with an active plan.',
+        'Up to 100 per call (default 25), paged with page over the first 1,000 domains (the first 100 on a free account). ' +
+        'Needs a NetAPI account; a free account is enough (50 lookups a day), a plan raises the limits.',
       inputSchema: {
         ip: z.string().min(7).max(45).describe('IPv4 address'),
         limit: z.number().int().min(1).max(100).optional().describe('Domains to return (default 25, max 100)'),
@@ -247,9 +248,10 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
         'A temporary link (valid 24 hours) to a NetAPI file. Source, exactly one of: zone_tld (the domains of a zone, or ' +
         '"all-zones"; filter active / new in the last 24 h / deleted in the last 24 h), dns_alias (all domains using a DNS ' +
         'provider, alias from dns_provider_info) or registrar_id (all domains of a registrar, id from registrar_info). ' +
-        'Two file types, requested separately: "list" = domain names only (any plan), "dataset" = one row per domain with ' +
+        'Two file types, requested separately: "list" = domain names only (zone lists with any plan), "dataset" = one row per domain with ' +
         'nameservers, hostname, hosting IP and its country, emails and phone numbers (registrar datasets: registration and ' +
-        'expiry dates instead of nameservers and hostname; Plus or Pro plan). Gzip CSV by default. Download the file with the returned ' +
+        'expiry dates instead of nameservers and hostname; Plus or Pro plan). Every file by DNS provider or by registrar needs Plus ' +
+        'or Pro, the list too. Gzip CSV by default. Download the file with the returned ' +
         'URL; do not try to read it through this server.',
       inputSchema: {
         zone_tld: z.string().min(1).max(100).optional().describe('TLD without the dot, or "all-zones"'),

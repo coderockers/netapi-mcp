@@ -8,7 +8,7 @@ An [MCP](https://modelcontextprotocol.io/) server that gives AI assistants and a
 
 | URL | Who | What |
 |-----|-----|------|
-| `https://mcp.netapi.com/mcp` | signed-in NetAPI account (OAuth, or `Authorization: Bearer <api_token>`) | all tools; a free account is enough for the free tools with higher limits, a [plan](https://netapi.com/plans/) unlocks the paid ones |
+| `https://mcp.netapi.com/mcp` | signed-in NetAPI account (OAuth, or `Authorization: Bearer <api_token>`) | all tools; a free account is enough for the free tools with higher limits and for 50 lookups a day, a [plan](https://netapi.com/plans/) raises the limits and unlocks the download links |
 | `https://mcp.netapi.com/mcp/public` | no account | the free tools only (the account and plan tools are not listed there), anonymous limits |
 
 ## Tools
@@ -27,13 +27,13 @@ Free (no plan needed):
 | `dns_provider_info` | Domains, market share and growth of a DNS provider. |
 | `list_zones` | All 1,584 zones with their figures. |
 
-With a [NetAPI plan](https://netapi.com/plans/):
+With a NetAPI account (lookups: 50 a day on a free account, the download links need a [plan](https://netapi.com/plans/)):
 
 | Tool | What it answers |
 |------|-----------------|
 | `lookup_domain` | Nameservers, IP, country, registration / expiration dates, registrar of a domain. |
-| `lookup_ip` | Domains hosted on an IPv4 address (reverse IP) with registrar, dates, Top 1M rank and compromised status; 25 per call by default, up to 100. Most popular first when the address hosts up to 1,000 domains. |
-| `get_download_url` | A 24-hour link to a domain list or dataset file: the domains of a zone (active / new / deleted, one zone or all zones), of a DNS provider or of a registrar. Lists = domain names (any plan), datasets = one row per domain with nameservers, IP, country, emails, phones (Plus or Pro). |
+| `lookup_ip` | Domains hosted on an IPv4 address (reverse IP) with registrar, dates, Top 1M rank and compromised status; 25 per call by default, up to 100 (a free account sees the first 100 domains of an address, a plan the first 1,000). Most popular first when the address hosts up to 1,000 domains. |
+| `get_download_url` | A 24-hour link to a domain list or dataset file: the domains of a zone (active / new / deleted, one zone or all zones), of a DNS provider or of a registrar. Zone lists = domain names (any plan); datasets = one row per domain with nameservers, IP, country, emails, phones, and every file by DNS provider or registrar (Plus or Pro). |
 | `account_info` | Plan and limits of the connected account. |
 
 Free data (Top 1M, compromised feeds) is published under CC BY 4.0: credit NetAPI and link to `https://netapi.com/`. Full description of the tools and the connection steps: [netapi.com/help/mcp/](https://netapi.com/help/mcp/).
@@ -75,7 +75,7 @@ claude mcp add --transport http netapi https://mcp.netapi.com/mcp/public
 
 ## Rate limits
 
-Without an account (`/mcp/public`): 30 requests per minute and 1,000 per day per IP for point lookups, 10 / 20 for zone, registrar and DNS provider statistics, 10 / 200 for list tools, 6 / 100 for `search_new_domains` (100 results per call). A free NetAPI account raises them to 60 / 5,000, 60 / 50, 60 / 1,000 and 60 / 50 (500 results per call); paid plans raise them further, unlock `lookup_domain`, `lookup_ip` and `get_download_url`, with Pro at the highest caps (10,000 lookups and 3,000 downloads a day). Limits and error messages come from the JSON API: see the [request-limit table](https://netapi.com/help/api/#rate-limits) and the [MCP server page](https://netapi.com/help/mcp/).
+Without an account (`/mcp/public`): 30 requests per minute and 1,000 per day per IP for point lookups, 10 / 20 for zone, registrar and DNS provider statistics, 10 / 200 for list tools, 6 / 100 for `search_new_domains` (100 results per call). A free NetAPI account raises them to 60 / 5,000, 60 / 50, 60 / 1,000 and 60 / 50 (500 results per call); and allows 50 lookups a day (`lookup_domain`, `lookup_ip`); paid plans raise the limits further and unlock `get_download_url`, with Pro at the highest caps (10,000 lookups and 3,000 downloads a day). Limits and error messages come from the JSON API: see the [request-limit table](https://netapi.com/help/api/#rate-limits) and the [MCP server page](https://netapi.com/help/mcp/).
 
 ## How it works
 
