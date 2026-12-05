@@ -75,7 +75,7 @@ claude mcp add --transport http netapi https://mcp.netapi.com/mcp/public
 
 ## Rate limits
 
-Without an account (`/mcp/public`): 30 requests per minute and 1,000 per day per IP for point lookups, 10 / 20 for zone, registrar and DNS provider statistics, 10 / 200 for list tools, 6 / 100 for `search_new_domains` (100 results per call). A free NetAPI account raises them to 60 / 5,000, 60 / 50, 60 / 1,000 and 60 / 50 (500 results per call); and allows 50 lookups a day (`lookup_domain`, `lookup_ip`); paid plans raise the limits further and unlock `get_download_url`, with Pro at the highest caps (10,000 lookups and 3,000 downloads a day). Limits and error messages come from the JSON API: see the [request-limit table](https://netapi.com/help/api/#rate-limits) and the [MCP server page](https://netapi.com/help/mcp/).
+Without an account (`/mcp/public`): 30 requests per minute and 1,000 per day per IP for point lookups, 10 / 20 for zone, registrar and DNS provider statistics, 10 / 200 for list tools, 6 / 50 for `search_new_domains` (100 results per call). A free NetAPI account raises them to 60 / 5,000, 60 / 50, 60 / 1,000 and 60 / 100 (500 results per call); and allows 50 lookups a day (`lookup_domain`, `lookup_ip`); paid plans raise the limits further and unlock `get_download_url`, with Pro at the highest caps (10,000 lookups and 3,000 downloads a day). Limits and error messages come from the JSON API: see the [request-limit table](https://netapi.com/help/api/#rate-limits) and the [MCP server page](https://netapi.com/help/mcp/).
 
 ## How it works
 
