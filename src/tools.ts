@@ -80,7 +80,17 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
       inputSchema: { value: z.string().min(3).max(255).describe('Domain or host name, e.g. "example.com" (also a URL)') },
       annotations: READ_ONLY
     },
-    async ({ value }) => call('adult-check', { value })
+    // the answer keeps the list page and the removal page but not the direct links to the list files: the tool checks
+    // one domain and is not a way to fetch lists of adult websites
+    async ({ value }) =>
+      callApi(ctx.env, 'adult-check', { value }, ctx.token, ctx.clientIp).then((res) => {
+        const data = res.data as { lists?: Record<string, unknown> } | null;
+        if (data && typeof data === 'object' && data.lists && typeof data.lists === 'object') {
+          delete data.lists.strict;
+          delete data.lists.extended;
+        }
+        return result(res);
+      })
   );
 
   server.registerTool(
