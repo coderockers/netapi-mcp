@@ -2,7 +2,7 @@
 
 [![coderockers/netapi-mcp MCP server](https://glama.ai/mcp/servers/coderockers/netapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/coderockers/netapi-mcp)
 
-An [MCP](https://modelcontextprotocol.io/) server that gives AI assistants and agents (Claude, Cursor, ChatGPT, Windsurf, VS Code Copilot and any other MCP client) access to [NetAPI](https://netapi.com/) domain intelligence: registered domains of 1,584 TLDs, newly registered and deleted domains, DNS-provider and registrar data, the free NetAPI Top 1M popularity ranking and the compromised domain / IP feed.
+An [MCP](https://modelcontextprotocol.io/) server that gives AI assistants and agents (Claude, Cursor, ChatGPT, Windsurf, VS Code Copilot and any other MCP client) access to [NetAPI](https://netapi.com/) domain intelligence: registered domains of 1,584 TLDs, newly registered and deleted domains, DNS-provider and registrar data, the free NetAPI Top 1M popularity ranking, the compromised domain / IP feed and the blocklists of adult websites for content filtering.
 
 **Endpoints (Streamable HTTP):**
 
@@ -18,6 +18,7 @@ Free (no plan needed):
 | Tool | What it answers |
 |------|-----------------|
 | `check_compromised` | Is this domain or IP in the compromised feed (phishing, sinkholed malware domains, attacking IPs)? In the current list (an IP: seen in the last 48 h) or listed earlier (an IP: within 30 days), block reason, threat type (`cert-polska`, `sinkhole-ns`, `related-phishing`), registrar. |
+| `check_adult_blocklist` | Content filtering: is this domain on the NetAPI blocklists of adult websites (for DNS blockers, routers, parental control, school or office networks)? Strict list (block without a review) or extended list, and the matched name. |
 | `search_new_domains` | Domains registered in the last 1-7 days that contain a string: brand monitoring, typosquatting, phishing, keyword trends. |
 | `tld_stats` | Registry, active domains, new / deleted in 24 h, growth over 7-365 days, abuse rate, Top 1M presence, policies of a TLD. |
 | `domain_rank` | Rank of a domain in the NetAPI Top 1M and inside its TLD. |
@@ -36,7 +37,7 @@ With a NetAPI account (lookups: 50 a day on a free account, the download links n
 | `get_download_url` | A 24-hour link to a domain list or dataset file: the domains of a zone (active / new / deleted, one zone or all zones), of a DNS provider or of a registrar. Zone lists = domain names (any plan); datasets = one row per domain with nameservers, IP, country, emails, phones, and every file by DNS provider or registrar (Plus or Pro). |
 | `account_info` | Plan and limits of the connected account. |
 
-Free data (Top 1M, compromised feeds) is published under CC BY 4.0: credit NetAPI and link to `https://netapi.com/`. Full description of the tools and the connection steps: [netapi.com/help/mcp/](https://netapi.com/help/mcp/).
+Free data (Top 1M, compromised feeds, adult website blocklists) is published under CC BY 4.0: credit NetAPI and link to `https://netapi.com/`. Full description of the tools and the connection steps: [netapi.com/help/mcp/](https://netapi.com/help/mcp/).
 
 ## Connect
 

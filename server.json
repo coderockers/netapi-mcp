@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.netapi/mcp",
-  "description": "Domain data: Top 1M domain ranks, compromised checks, new domain search, registered domain lists.",
+  "description": "Domain data: Top 1M domain ranks, compromised and adult blocklist checks, new domain search, registered domain lists.",
   "title": "NetAPI",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "websiteUrl": "https://netapi.com/help/mcp/",
   "repository": {
     "url": "https://github.com/coderockers/netapi-mcp",

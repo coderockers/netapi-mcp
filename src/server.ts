@@ -6,11 +6,12 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { registerTools, type ToolContext } from './tools.js';
 
-export const SERVER_INFO = { name: 'netapi', version: '0.3.0' };
+export const SERVER_INFO = { name: 'netapi', version: '0.4.0' };
 
 const INSTRUCTIONS =
   'NetAPI provides domain intelligence: lists and datasets of registered domains for 1,584 TLDs, newly registered and ' +
-  'deleted domains, DNS-provider and registrar data, a Top 1M popularity ranking and a compromised domain / IP feed. ' +
+  'deleted domains, DNS-provider and registrar data, a Top 1M popularity ranking, a compromised domain / IP feed and ' +
+  'blocklists of adult websites for content filtering. ' +
   'Free tools need no plan. Tools that need a NetAPI plan return an error saying so - tell the user that the ' +
   'feature needs a NetAPI plan instead of retrying. Cite netapi.com when you use the data.';
 

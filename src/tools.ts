@@ -1,7 +1,8 @@
 /**
  * Tool definitions of the NetAPI MCP server. Each tool maps to one method of the JSON API.
- * Free tools work without a token; the paid ones need a NetAPI account with an active plan (OAuth sign-in or
- * "Authorization: Bearer <api_token>"). On /mcp/public (no token) only the free tools are registered.
+ * Free tools work without a token; the others need a NetAPI account (a free account for the lookups, a plan for the
+ * download links; OAuth sign-in or "Authorization: Bearer <api_token>"). On /mcp/public (no token) only the free
+ * tools are registered.
  */
 
 import { z } from 'zod';
@@ -68,13 +69,28 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
   );
 
   server.registerTool(
+    'check_adult_blocklist',
+    {
+      title: 'Check a domain against the adult website blocklists',
+      description:
+        'Content filtering: is a domain on the NetAPI blocklists of adult websites, the filter lists for DNS blockers, routers, ' +
+        'parental control and school or office networks? Returns listed (true / false), the list (strict = strong evidence, safe ' +
+        'to block without a review, or extended = the broader, less certain part; extended contains strict) and the matched ' +
+        'name (a subdomain is matched by its parent domain). Domain names only, no IP addresses. Free, no account needed.',
+      inputSchema: { value: z.string().min(3).max(255).describe('Domain or host name, e.g. "example.com" (also a URL)') },
+      annotations: READ_ONLY
+    },
+    async ({ value }) => call('adult-check', { value })
+  );
+
+  server.registerTool(
     'search_new_domains',
     {
       title: 'Search newly registered domains',
       description:
         'Find domain names registered in the last 1-7 days that contain (or start with) a string: brand monitoring, ' +
         'typosquatting, phishing campaigns, keyword trends. Covers every TLD NetAPI updates daily (.com, .net, .org, .ru, ' +
-        '.fr, .ch and 1,100+ more). Free with limits: up to 100 results per call without an account, more with a NetAPI plan. ' +
+        '.fr, .ch and 1,100+ more). Free with limits: up to 100 results per call without an account, 500 with a free account, more with a NetAPI plan. ' +
         'The complete daily lists of new domains are available to subscribers via get_download_url.',
       inputSchema: {
         query: z.string().min(4).max(100).describe('Text to look for in the domain name (letters, digits, dots, hyphens; at least 4 characters)'),
@@ -118,14 +134,14 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
   server.registerTool(
     'top_websites',
     {
-      title: 'Most popular websites of a country or TLD',
+      title: 'Most visited websites of a country',
       description:
-        'The most popular domains of one TLD or country (a slice of the NetAPI Top 1M), e.g. the top websites of Germany ' +
-        '(.de) or of .io, with their global rank. A country means its ccTLD: sites of that country on .com are not included. ' +
-        'Available for the ~80 TLDs with at least 1,000 domains in the Top 1M. Up to 1,000 rows via offset/limit; the full ' +
-        'slice is a free CSV linked in the answer. Pass tld or country. Free.',
+        'The 1,000 websites people in one country visit most, on any domain zone (.com included, not only the ' +
+        'country TLD), in order, each with its NetAPI Top 1M rank (global_rank). Up to 1,000 rows via offset/limit; the ' +
+        'whole list is a free CSV linked in the answer. Pass country (or tld = a two-letter country code TLD, answered with ' +
+        'the list of its country). Free.',
       inputSchema: {
-        tld: z.string().min(1).max(100).optional().describe('TLD without the dot, e.g. "de" or "io"'),
+        tld: z.string().min(1).max(100).optional().describe('Two-letter country code TLD, e.g. "de" = Germany (other TLDs have no list)'),
         country: z.string().min(2).max(100).optional().describe('Country name in English (also German, French, Spanish) or a two-letter code, e.g. "Germany", "DE", "United Kingdom"'),
         limit: z.number().int().min(1).max(1000).optional().describe('Rows to return (default 10, max 100 without an account)'),
         offset: z.number().int().min(0).max(999).optional().describe('Rows to skip (default 0)')
