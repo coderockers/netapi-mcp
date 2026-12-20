@@ -144,12 +144,12 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
   server.registerTool(
     'top_websites',
     {
-      title: 'Most visited websites of a country',
+      title: 'Popular websites of a country',
       description:
-        'The 1,000 websites people in one country visit most, on any domain zone (.com included, not only the ' +
-        'country TLD), in order, each with its NetAPI Top 1M rank (global_rank). Up to 1,000 rows via offset/limit; the ' +
-        'whole list is a free CSV linked in the answer. Pass country (or tld = a two-letter country code TLD, answered with ' +
-        'the list of its country). Free.',
+        'Popular websites in one country: a list of up to 1,000 domains used by visitors in that country, ranked by ' +
+        'NetAPI (rank) and with their position in the NetAPI Top 1M (global_rank). The list covers every domain zone, ' +
+        'not only the country TLD (for Germany it starts with google.com). Use offset/limit to page; the answer links a ' +
+        'free CSV of the whole list. Pass country, or tld with a two-letter country code. Free.',
       inputSchema: {
         tld: z.string().min(1).max(100).optional().describe('Two-letter country code TLD, e.g. "de" = Germany (other TLDs have no list)'),
         country: z.string().min(2).max(100).optional().describe('Country name in English (also German, French, Spanish) or a two-letter code, e.g. "Germany", "DE", "United Kingdom"'),
