@@ -210,8 +210,8 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
     {
       title: 'List all domain zones (TLDs)',
       description:
-        'Every TLD NetAPI tracks (1,584 zones) with active domains, new and deleted domains in the last 24 hours, whether it ' +
-        'is a ccTLD and whether it is updated daily. Filter by minimum size or ccTLD / gTLD. Free.',
+        'Every TLD NetAPI tracks (1,584 zones) with active domains, new and deleted domains in the last 24 hours (all updated daily) and ' +
+        'whether it is a ccTLD. Filter by minimum size or ccTLD / gTLD. Free.',
       inputSchema: {
         min_domains: z.number().int().min(0).optional().describe('Only zones with at least this many active domains'),
         cctld: z.boolean().optional().describe('true = country-code zones only, false = generic zones only')
