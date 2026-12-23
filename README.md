@@ -22,7 +22,7 @@ Free (no plan needed):
 | `search_new_domains` | Domains registered in the last 1-7 days that contain a string: brand monitoring, typosquatting, phishing, keyword trends. |
 | `tld_stats` | Registry, active domains, new / deleted in 24 h, growth over 7-365 days, abuse rate, Top 1M presence, policies of a TLD. |
 | `domain_rank` | Rank of a domain in the NetAPI Top 1M and inside its TLD. |
-| `top_websites` | The 1,000 websites users in a country visit most, on any zone (not only the country's own TLD), with their NetAPI Top 1M rank. |
+| `top_websites` | The 1,000 websites users in a country visit most, in any zone (not only the country's own TLD), with their NetAPI Top 1M rank. |
 | `top_1m` | A slice of the Top 1M list. |
 | `registrar_info` | Size, rank and abuse rate of a registrar. |
 | `dns_provider_info` | Domains, market share and growth of a DNS provider. |
