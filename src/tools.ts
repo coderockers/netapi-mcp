@@ -99,8 +99,8 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
       title: 'Search newly registered domains',
       description:
         'Find domain names registered in the last 1-7 days that contain (or start with) a string: brand monitoring, ' +
-        'typosquatting, phishing campaigns, keyword trends. Covers every TLD NetAPI updates daily (.com, .net, .org, .ru, ' +
-        '.fr, .ch and 1,100+ more). Free with limits: up to 100 results per call without an account, 500 with a free account, more with a NetAPI plan. ' +
+        'typosquatting, phishing campaigns, keyword trends. Covers all 1,584 TLDs; for country zones without a public ' +
+        'zone file (.de, .uk, .cn ...) the names first seen publicly on that day, usually the day of registration. Free with limits: up to 100 results per call without an account, 500 with a free account, more with a NetAPI plan. ' +
         'The complete daily lists of new domains are available to subscribers via get_download_url.',
       inputSchema: {
         query: z.string().min(4).max(100).describe('Text to look for in the domain name (letters, digits, dots, hyphens; at least 4 characters)'),
