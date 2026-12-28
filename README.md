@@ -72,6 +72,12 @@ claude mcp add --transport http netapi https://mcp.netapi.com/mcp/public
 }
 ```
 
+**Google Antigravity CLI** (free tools, no account)
+
+```bash
+agy mcp add netapi https://mcp.netapi.com/mcp/public
+```
+
 **Other clients:** add a remote MCP server of type "http" / "streamable-http" with one of the URLs above.
 
 ## Rate limits
